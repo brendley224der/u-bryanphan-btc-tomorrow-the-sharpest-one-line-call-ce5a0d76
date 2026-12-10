@@ -32,7 +32,17 @@ CALL = (
 )
 
 
+def _validate(text: str) -> None:
+    """Enforce the sealed gate before writing: UTF-8 text, 1 to 160
+    characters, not only white space, a single sentence."""
+    assert isinstance(text, str) and text.strip(), "call must not be blank"
+    assert 1 <= len(text) <= 160, f"call is {len(text)} chars, cap is 160"
+    assert text.count(".") == 1 and text.endswith("."), \
+        "call must be exactly one sentence"
+
+
 def main() -> None:
+    _validate(CALL)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
